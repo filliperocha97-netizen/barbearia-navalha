@@ -392,14 +392,6 @@ const ATUALIZA_CADA_S = 10;   // de quantos em quantos segundos a agenda é reco
     $('form').reset(); $('err').textContent = ''; $('slotAlert').hidden = true; renderAll(); aplicarUsuario();
   }
 
-  /* ---- telefone: máscara simples (71) 99999-9999 ---- */
-  $('tel').addEventListener('input', e => {
-    let d = e.target.value.replace(/\D/g, '').slice(0, 11), o = d;
-    if (d.length > 2) o = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length > 10 ? 7 : 6) + (d.length > (d.length > 10 ? 7 : 6) ? '-' + d.slice(d.length > 10 ? 7 : 6) : '');
-    else if (d.length) o = '(' + d;
-    e.target.value = o;
-  });
-
   /* ---- confirmar: grava no banco; só depois dispara o e-mail ---- */
   function mensagemErro(error) {
     const m = String(error && error.message || '');
@@ -417,14 +409,13 @@ const ATUALIZA_CADA_S = 10;   // de quantos em quantos segundos a agenda é reco
   $('form').addEventListener('submit', async e => {
     e.preventDefault(); if (enviando) return;
     const err = $('err'); err.textContent = '';
-    const nome = $('nome').value.trim(), email = (user && user.email ? user.email : $('email').value).trim().toLowerCase(), tel = $('tel').value.trim();
+    const nome = $('nome').value.trim(), email = (user && user.email ? user.email : $('email').value).trim().toLowerCase();
     if (nome.length < 2) { err.textContent = 'Diga o seu nome aí!'; $('nome').focus(); return; }
     if (!EMAIL_RE.test(email)) { err.textContent = 'Informe um e-mail válido: é para ele que enviamos a confirmação.'; $('email').focus(); return; }
-    if (tel && tel.replace(/\D/g, '').length < 10) { err.textContent = 'Telefone incompleto. Confira o DDD e o número ou deixe em branco.'; $('tel').focus(); return; }
     if (!sb) { err.textContent = 'O sistema ainda não foi configurado (chaves do Supabase).'; return; }
     const s = svc(state.service);
     const reg = {
-      id: novoId(), cliente_nome: nome, cliente_email: email, cliente_telefone: tel || null,
+      id: novoId(), cliente_nome: nome, cliente_email: email, 
       servico: s.nome, profissional: state.pro, duracao_minutos: s.min,
       data_agendamento: state.date, horario_inicio: state.time + ':00',
       horarios_ocupados: blocos(state.time, s.min)   // o banco recalcula e valida de novo
