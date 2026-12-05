@@ -72,7 +72,6 @@ h1 .a{color:var(--cream)}h1 .b{color:var(--y)}h1 .c{color:var(--o)}
   <video class="vid" id="vid" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video>
   <div class="fallback" id="fb"></div>
   <div class="shade"></div>
-  <div class="slotlabel" id="slot">Espaço do vídeo em loop</div>
   <svg class="ball" viewBox="0 0 100 135" aria-hidden="true">
     <defs>
       <pattern id="tile" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#cfd3da"/><rect width="4" height="4" fill="#fff"/><rect x="4" y="4" width="4" height="4" fill="#9aa1ae"/></pattern>
@@ -287,8 +286,8 @@ footer{background:var(--ink);padding:26px 20px;text-align:center;font-size:12px;
 
 <script>
 (function(){
-  var v=document.getElementById('vid'),fb=document.getElementById('fb'),slot=document.getElementById('slot');
-  function ok(){fb.style.display='none';slot.style.display='none'}
+  var v=document.getElementById('vid'),fb=document.getElementById('fb');
+  function ok(){fb.style.display='none'}
   function none(){v.style.display='none'}
   v.addEventListener('loadeddata',ok);
   v.querySelector('source').addEventListener('error',none);
