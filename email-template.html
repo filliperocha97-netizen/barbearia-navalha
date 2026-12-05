@@ -1,0 +1,71 @@
+<!-- ===================================================================
+  TEMPLATE DE E-MAIL — Barbearia Navalha (para colar no EmailJS)
+  ---------------------------------------------------------------------
+  No EmailJS: Email Templates > Create New Template > editor de HTML
+  (Code Editor) e cole TUDO a partir da linha <div> abaixo.
+  Configurações do template:
+    Subject   : Horário marcado na Barbearia Navalha, {{to_name}}!
+    To Email  : {{to_email}}
+    From Name : Barbearia Navalha
+  Variáveis usadas (enviadas pelo script.js):
+    to_email, to_name, servico, profissional, data, horario, duracao,
+    valor, codigo, mensagem, recado_barbeiro
+==================================================================== -->
+<div style="margin:0;padding:24px 12px;background:#ebdfba;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#050a10;border:3px solid #050a10;">
+    <tr><td style="padding:0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        <tr><td height="10" style="background:#ffc800;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td height="10" style="background:#ff6a00;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td height="10" style="background:#ff0028;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td height="10" style="background:#b400d2;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td height="10" style="background:#4b00b4;font-size:0;line-height:0;">&nbsp;</td></tr>
+      </table>
+    </td></tr>
+
+    <tr><td style="padding:28px 24px 8px;text-align:center;">
+      <div style="display:inline-block;border:2px solid #ebdfba;color:#ebdfba;font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;padding:6px 14px;">Barbearia Navalha</div>
+      <h1 style="margin:18px 0 6px;color:#ffc800;font-size:30px;line-height:1.1;text-transform:uppercase;letter-spacing:-0.5px;">Horário marcado,<br>tá garantido!</h1>
+      <p style="margin:0;color:#ebdfba;font-size:15px;line-height:1.5;">Fala, <strong>{{to_name}}</strong>! {{mensagem}}</p>
+    </td></tr>
+
+    <tr><td style="padding:18px 24px 6px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#16222f;border-radius:6px;">
+        <tr><td style="padding:16px 18px;color:#ebdfba;font-size:14px;line-height:1.5;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;color:#ebdfba;">
+            <tr><td style="padding:5px 0;color:#b8ad8c;">Serviço</td><td align="right" style="padding:5px 0;font-weight:bold;">{{servico}}</td></tr>
+            <tr><td style="padding:5px 0;color:#b8ad8c;">Barbeiro</td><td align="right" style="padding:5px 0;font-weight:bold;">{{profissional}}</td></tr>
+            <tr><td style="padding:5px 0;color:#b8ad8c;">Data</td><td align="right" style="padding:5px 0;font-weight:bold;">{{data}}</td></tr>
+            <tr><td style="padding:5px 0;color:#b8ad8c;">Horário</td><td align="right" style="padding:5px 0;font-weight:bold;">{{horario}}</td></tr>
+            <tr><td style="padding:5px 0;color:#b8ad8c;">Duração</td><td align="right" style="padding:5px 0;font-weight:bold;">{{duracao}}</td></tr>
+            <tr><td colspan="2" style="border-top:2px solid #2b3a4a;font-size:0;line-height:0;" height="8">&nbsp;</td></tr>
+            <tr><td style="padding:5px 0;color:#ffc800;font-size:17px;font-weight:bold;">Valor</td><td align="right" style="padding:5px 0;color:#ffc800;font-size:17px;font-weight:bold;">{{valor}}</td></tr>
+            <tr><td style="padding:5px 0;color:#b8ad8c;">Código</td><td align="right" style="padding:5px 0;font-weight:bold;letter-spacing:2px;">{{codigo}}</td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </td></tr>
+
+    <tr><td style="padding:14px 24px 4px;">
+      <div style="border:2px solid #ffc800;border-radius:6px;padding:12px 14px;color:#ebdfba;font-size:14px;line-height:1.5;">
+        {{recado_barbeiro}}
+      </div>
+    </td></tr>
+
+    <tr><td style="padding:14px 24px 26px;text-align:center;color:#b8ad8c;font-size:12px;line-height:1.6;">
+      Funcionamos de segunda a sábado, das 09:00 às 18:00.<br>
+      Guarde o código acima: ele identifica o seu horário.<br>
+      Precisou mudar? Fale com a gente antes do horário marcado.
+    </td></tr>
+
+    <tr><td style="padding:0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        <tr><td height="8" style="background:#4b00b4;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td height="8" style="background:#b400d2;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td height="8" style="background:#ff0028;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td height="8" style="background:#ff6a00;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td height="8" style="background:#ffc800;font-size:0;line-height:0;">&nbsp;</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</div>

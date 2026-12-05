@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Navalha — Agendamento Online</title>
+<meta name="description" content="Marque seu horário na Barbearia Navalha: escolha o serviço, o barbeiro, o dia e a hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <a id="backLink" href="#" hidden>← Voltar ao início</a>
+  <div class="acct" id="acct"></div>
+</div></div>
+
+<div class="cfgwarn" id="cfgWarn" hidden>
+  ⚠ Configuração pendente: preencha as chaves do Supabase e do EmailJS no bloco do topo do arquivo <b>script.js</b> (veja o README).
+</div>
+
+<header>
+  <span class="logo">Barbearia Navalha</span>
+  <h1 id="hTitle">Marque seu <span>horário</span></h1>
+  <p id="hSub">Seg a Sáb · 09:00 às 18:00 · Escolha o serviço e o seu barbeiro</p>
+</header>
+
+<main>
+  <!-- ======================= AGENDAMENTO (clientes) ======================= -->
+  <div id="viewBook">
+    <div class="steps" id="steps"></div>
+
+    <section class="card" id="s1"><h2><span class="n">1</span>Escolha o serviço</h2><div class="services" id="services"></div></section>
+
+    <section class="card off" id="sp"><h2><span class="n">2</span>Escolha o seu barbeiro</h2><div class="pros" id="pros"></div></section>
+
+    <section class="card off" id="s2"><h2><span class="n">3</span>Escolha o dia</h2><div class="cal" id="cal"></div><p class="hint" id="dayHint"></p></section>
+
+    <section class="card off" id="s3"><h2><span class="n">4</span>Escolha o horário</h2>
+      <div class="alert" id="slotAlert" role="alert" hidden></div>
+      <div class="slots" id="slots"></div>
+      <p class="hint" id="slotHint"></p>
+    </section>
+
+    <section class="card off" id="s4"><h2><span class="n">5</span>Seus dados</h2>
+      <form id="form" novalidate>
+        <label for="nome">Nome *</label>
+        <input type="text" id="nome" autocomplete="name" maxlength="80" placeholder="Seu nome completo" required>
+        <label for="email">E-mail *</label>
+        <input type="email" id="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com" required>
+        <p class="hint" id="emailHint">Enviaremos a confirmação do agendamento para este e-mail.</p>
+        <label for="tel">Telefone / WhatsApp (opcional)</label>
+        <input type="tel" id="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="(71) 99999-9999">
+        <div class="err" id="err" role="alert"></div>
+        <div class="resume" id="preview"></div>
+        <button class="btn" type="submit" id="btnConfirmar">Garantir meu horário</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ======================= MEUS HORÁRIOS (cliente logado) ======================= -->
+  <div id="viewConta" hidden>
+    <section class="card" id="cOut" hidden>
+      <h2><span class="n" style="background:var(--m);color:#fff">★</span>Meus horários</h2>
+      <p class="hint">Entre com o seu e-mail para ver os horários que você marcou. Enviamos um código de verificação, sem senha.</p>
+      <button type="button" class="btn" id="cEntrar">Entrar com código no e-mail</button>
+    </section>
+    <section class="card" id="cIn" hidden>
+      <h2><span class="n" style="background:var(--m);color:#fff">★</span>Meus horários</h2>
+      <p class="hint" id="cHello"></p>
+      <button type="button" class="btn" id="cNovo">Agendar outro horário</button>
+      <h3 class="sub2">Próximos</h3>
+      <div id="cProx"></div>
+      <h3 class="sub2">Anteriores</h3>
+      <div id="cPass"></div>
+      <p class="hint" id="cHint"></p>
+    </section>
+  </div>
+
+  <!-- ======================= PAINEL DA BARBEARIA ======================= -->
+  <div id="viewPainel" hidden>
+    <section class="card" id="pLogin" hidden>
+      <h2><span class="n" style="background:var(--m);color:#fff">★</span>Entrar no painel</h2>
+      <form id="pForm" novalidate>
+        <label for="pEmail">E-mail</label>
+        <input type="email" id="pEmail" autocomplete="username" placeholder="loja@seudominio.com">
+        <label for="pSenha">Senha</label>
+        <input type="password" id="pSenha" autocomplete="current-password">
+        <div class="err" id="pErr" role="alert"></div>
+        <button class="btn" type="submit" id="pEntrar">Entrar</button>
+      </form>
+    </section>
+
+    <section class="card" id="pPanel" hidden>
+      <h2><span class="n" style="background:var(--m);color:#fff">★</span>Agenda do dia</h2>
+      <div class="pbar">
+        <button type="button" class="cal-nav" id="pPrev" aria-label="Dia anterior">‹</button>
+        <input type="date" id="pData" aria-label="Data da agenda">
+        <button type="button" class="cal-nav" id="pNext" aria-label="Próximo dia">›</button>
+        <button type="button" class="mini" id="pHoje">Hoje</button>
+        <button type="button" class="mini" id="pAtualizar">Atualizar</button>
+      </div>
+      <div class="chips" id="pChips"></div>
+      <div class="psum"><span id="pCount"></span><span id="pTotal"></span></div>
+      <div id="pList"></div>
+      <p class="hint" id="pHint"></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <button type="button" class="linkbtn linkfoot" id="linkPainel">Área da barbearia</button>
+  <div class="rb"><i></i><i></i><i></i><i></i><i></i></div>
+</footer>
+
+<!-- Confirmar cancelamento (painel) -->
+<div id="dlg" class="ov" role="dialog" aria-modal="true" aria-labelledby="dT" aria-describedby="dP">
+  <div class="dbox">
+    <h3 id="dT">Quer mesmo cancelar?</h3>
+    <p id="dP">Confira o horário abaixo. Depois de cancelado, ele é liberado na hora para outro cliente e não tem volta.</p>
+    <div class="resume" id="dS"></div>
+    <div class="err" id="dErr" role="alert"></div>
+    <div class="dact"><button type="button" class="btn" id="dBack">Voltar</button><button type="button" class="btn no" id="dYes">Sim, cancelar</button></div>
+  </div>
+</div>
+
+<!-- Confirmação do agendamento -->
+<div id="cDlg" class="ov" role="dialog" aria-modal="true" aria-labelledby="cT">
+  <div class="dbox ok">
+    <div class="check">✓</div>
+    <h3 id="cT">Horário marcado, tá garantido!</h3>
+    <p>Anote os detalhes abaixo e apareça na hora. Te esperamos!</p>
+    <div class="resume" id="cS"></div>
+    <div class="note" id="cNote" role="status"></div>
+    <div class="dact"><button type="button" class="btn" id="cLogin">Fazer login</button><button type="button" class="btn ghost" id="cFechar">Fechar</button></div>
+  </div>
+</div>
+
+<!-- Login do cliente por código no e-mail -->
+<div id="lDlg" class="ov" role="dialog" aria-modal="true" aria-labelledby="lT">
+  <div class="dbox">
+    <h3 id="lT">Entrar</h3>
+    <p id="lP">Digite o seu e-mail e enviaremos um código de verificação. Sem senha para decorar.</p>
+    <form id="lForm1" novalidate>
+      <label for="lEmail">E-mail</label>
+      <input type="email" id="lEmail" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com">
+      <div class="dact"><button type="button" class="btn ghost" id="lCancel">Cancelar</button><button type="submit" class="btn" id="lSend">Enviar código</button></div>
+    </form>
+    <form id="lForm2" novalidate hidden>
+      <label for="lCode">Código de verificação</label>
+      <input type="text" id="lCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="000000">
+      <div class="dact"><button type="button" class="btn ghost" id="lBack">Trocar e-mail</button><button type="submit" class="btn" id="lVerify">Entrar</button></div>
+      <p class="sub2"><button type="button" class="linkbtn" id="lResend">Reenviar código</button></p>
+    </form>
+    <div class="err" id="lErr" role="alert"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Bibliotecas via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="avatares.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
