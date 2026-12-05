@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Navalha — Agendamento Online</title>
+<meta name="description" content="Marque seu horário na Barbearia Navalha: escolha o serviço, o barbeiro, o dia e a hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <a id="backLink" href="#" hidden>← Voltar ao início</a>
+  <div class="acct" id="acct"></div>
+</div></div>
+
+<div class="cfgwarn" id="cfgWarn" hidden>
+  ⚠ Configuração pendente: preencha as chaves do Supabase e do EmailJS no bloco do topo do arquivo <b>script.js</b> (veja o README).
+</div>
+
+<header>
+  <span class="logo">Barbearia Navalha</span>
+  <h1 id="hTitle">Marque seu <span>horário</span></h1>
+  <p id="hSub">Seg a Sáb · 09:00 às 18:00 · Escolha o serviço e o seu barbeiro</p>
+</header>
+
+<main>
+  <!-- ======================= AGENDAMENTO (clientes) ======================= -->
+  <div id="viewBook">
+    <div class="steps" id="steps"></div>
+
+    <section class="card" id="s1"><h2><span class="n">1</span>Escolha o serviço</h2><div class="services" id="services"></div></section>
+
+    <section class="card off" id="sp"><h2><span class="n">2</span>Escolha o seu barbeiro</h2><div class="pros" id="pros"></div></section>
+
+    <section class="card off" id="s2"><h2><span class="n">3</span>Escolha o dia</h2><div class="cal" id="cal"></div><p class="hint" id="dayHint"></p></section>
+
+    <section class="card off" id="s3"><h2><span class="n">4</span>Escolha o horário</h2>
+      <div class="alert" id="slotAlert" role="alert" hidden></div>
+      <div class="slots" id="slots"></div>
+      <p class="hint" id="slotHint"></p>
+    </section>
+
+    <section class="card off" id="s4"><h2><span class="n">5</span>Seus dados</h2>
+      <form id="form" novalidate>
+        <label for="nome">Nome *</label>
+        <input type="text" id="nome" autocomplete="name" maxlength="80" placeholder="Seu nome completo" required>
+        <label for="email">E-mail *</label>
+        <input type="email" id="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com" required>
+        <p class="hint" id="emailHint">Enviaremos a confirmação do agendamento para este e-mail.</p>
+        <label for="tel">Telefone / WhatsApp (opcional)</label>
+        <input type="tel" id="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="(71) 99999-9999">
+        <div class="err" id="err" role="alert"></div>
+        <div class="resume" id="preview"></div>
+        <button class="btn" type="submit" id="btnConfirmar">Garantir meu horário</button>
+      </form>
+    </section>
+
+    <!-- ======================= CORTES ======================= -->
+    <section class="card" id="cortes">
+      <h2><span class="n" style="background:var(--m);color:#fff">★</span>Cortes do momento</h2>
+      <p class="hint" style="margin-bottom:16px">Do arrojado ao clássico: os cortes que estão fazendo a cabeça da galera.</p>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div class="cuts">
+    <figure class="cut bg1" style="--rot:-1.2deg">
+      <div class="photo">
+        <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Retrato do corte Mullet"><path d="M66 118 Q56 162 46 222 L76 200 L124 200 L154 222 Q144 162 134 118Z" fill="#8a5a2b"/><path d="M18 250 Q26 200 84 192 L116 192 Q174 200 182 250Z" fill="#3d6b8f"/><path d="M84 192 Q100 214 116 192 Q100 204 84 192Z" fill="#000" opacity=".25"/><path d="M84 150 L84 196 Q100 210 116 196 L116 150Z" fill="#e0a67c"/><path d="M84 168 Q100 184 116 168 L116 150 L84 150Z" fill="#a76a45" opacity=".45"/><ellipse cx="56" cy="120" rx="7" ry="12" fill="#e0a67c"/><ellipse cx="144" cy="120" rx="7" ry="12" fill="#e0a67c"/><ellipse cx="100" cy="112" rx="45" ry="55" fill="#e0a67c"/><path d="M62 132 Q70 168 100 168 Q130 168 138 132 Q130 160 100 160 Q70 160 62 132Z" fill="#a76a45" opacity=".3"/><ellipse cx="84" cy="114" rx="3.2" ry="4" fill="#1a1210"/><ellipse cx="116" cy="114" rx="3.2" ry="4" fill="#1a1210"/><path d="M76 104 Q84 99 92 103M108 103 Q116 99 124 104" stroke="#1a1210" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M100 118 Q94 134 99 136 Q106 137 103 123" stroke="#a76a45" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="76" cy="130" r="7" fill="#d9534f" opacity=".16"/><circle cx="124" cy="130" r="7" fill="#d9534f" opacity=".16"/><path d="M84 140 Q92 134 100 139 Q108 134 116 140 Q108 145 100 142 Q92 145 84 140Z" fill="#6b4520"/><path d="M89 148 Q100 156 111 148" stroke="#7a2a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M54 110 Q44 52 100 46 Q156 52 146 110 Q145 88 128 78 Q112 70 100 80 Q88 70 72 78 Q55 88 54 110Z" fill="#8a5a2b"/><path d="M54 108 Q52 122 57 130 Q58 118 62 108Z M146 108 Q148 122 143 130 Q142 118 138 108Z" fill="#8a5a2b"/><path d="M66 62 Q86 50 108 56" stroke="#d9b06a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/><path d="M122 60 Q136 66 140 80" stroke="#d9b06a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/><path d="M62 160 Q56 190 52 214" stroke="#d9b06a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/><path d="M138 160 Q144 190 148 214" stroke="#d9b06a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/></svg>
+        <svg class="grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+        
+      </div>
+      <figcaption><h3>Mullet</h3><em>Curto na frente, comprido atrás</em><p>Curto no topo e nas laterais, comprido na nuca. O corte que está arrasando por aí!</p></figcaption>
+    </figure>
+    <figure class="cut bg2" style="--rot:1.2deg">
+      <div class="photo">
+        <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Retrato do corte Flat Top"><path d="M18 250 Q26 200 84 192 L116 192 Q174 200 182 250Z" fill="#c9902f"/><path d="M84 192 Q100 214 116 192 Q100 204 84 192Z" fill="#000" opacity=".25"/><path d="M84 150 L84 196 Q100 210 116 196 L116 150Z" fill="#c88e62"/><path d="M84 168 Q100 184 116 168 L116 150 L84 150Z" fill="#8f5b38" opacity=".45"/><ellipse cx="56" cy="120" rx="7" ry="12" fill="#c88e62"/><ellipse cx="144" cy="120" rx="7" ry="12" fill="#c88e62"/><ellipse cx="100" cy="112" rx="45" ry="55" fill="#c88e62"/><path d="M62 132 Q70 168 100 168 Q130 168 138 132 Q130 160 100 160 Q70 160 62 132Z" fill="#8f5b38" opacity=".3"/><ellipse cx="84" cy="114" rx="3.2" ry="4" fill="#1a1210"/><ellipse cx="116" cy="114" rx="3.2" ry="4" fill="#1a1210"/><path d="M76 104 Q84 99 92 103M108 103 Q116 99 124 104" stroke="#1a1210" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M100 118 Q94 134 99 136 Q106 137 103 123" stroke="#8f5b38" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="76" cy="130" r="7" fill="#d9534f" opacity=".16"/><circle cx="124" cy="130" r="7" fill="#d9534f" opacity=".16"/><path d="M84 140 Q92 134 100 139 Q108 134 116 140 Q108 145 100 142 Q92 145 84 140Z" fill="#1b1410"/><path d="M89 148 Q100 156 111 148" stroke="#7a2a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M57 98 L60 32 Q100 26 140 32 L143 98 Q138 76 100 73 Q62 76 57 98Z" fill="#1b1410"/><path d="M55 100 L57 98 Q60 112 64 126 L56 128Z M145 100 L143 98 Q140 112 136 126 L144 128Z" fill="#1b1410" opacity=".55"/><path d="M64 37 Q100 31 136 37" stroke="#6c5a4a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/></svg>
+        <svg class="grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+        
+      </div>
+      <figcaption><h3>Flat Top</h3><em>O topete reto</em><p>Topo reto como uma mesa e laterais bem curtinhas. Pura precisão, um sucesso.</p></figcaption>
+    </figure>
+    <figure class="cut bg3" style="--rot:-1.2deg">
+      <div class="photo">
+        <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Retrato do corte High Top Fade"><path d="M18 250 Q26 200 84 192 L116 192 Q174 200 182 250Z" fill="#b23a2e"/><path d="M84 192 Q100 214 116 192 Q100 204 84 192Z" fill="#000" opacity=".25"/><path d="M84 150 L84 196 Q100 210 116 196 L116 150Z" fill="#7d4b30"/><path d="M84 168 Q100 184 116 168 L116 150 L84 150Z" fill="#4d2c1a" opacity=".45"/><ellipse cx="56" cy="120" rx="7" ry="12" fill="#7d4b30"/><ellipse cx="144" cy="120" rx="7" ry="12" fill="#7d4b30"/><ellipse cx="100" cy="112" rx="45" ry="55" fill="#7d4b30"/><path d="M62 132 Q70 168 100 168 Q130 168 138 132 Q130 160 100 160 Q70 160 62 132Z" fill="#4d2c1a" opacity=".3"/><ellipse cx="84" cy="114" rx="3.2" ry="4" fill="#1a1210"/><ellipse cx="116" cy="114" rx="3.2" ry="4" fill="#1a1210"/><path d="M76 104 Q84 99 92 103M108 103 Q116 99 124 104" stroke="#1a1210" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M100 118 Q94 134 99 136 Q106 137 103 123" stroke="#4d2c1a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="76" cy="130" r="7" fill="#d9534f" opacity=".16"/><circle cx="124" cy="130" r="7" fill="#d9534f" opacity=".16"/><path d="M89 148 Q100 156 111 148" stroke="#7a2a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M62 100 Q48 40 60 18 Q100 4 140 18 Q152 40 138 100 Q134 78 100 75 Q66 78 62 100Z" fill="#120d0a"/><path d="M55 104 L62 100 Q62 114 66 128 L56 130Z M145 104 L138 100 Q138 114 134 128 L144 130Z" fill="#120d0a" opacity=".5"/><path d="M58 70 Q60 60 64 52 M142 70 Q140 60 136 52" stroke="#5a483c" stroke-width="2" fill="none" opacity=".5"/><path d="M64 24 Q100 12 136 24" stroke="#5a483c" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/></svg>
+        <svg class="grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+        
+      </div>
+      <figcaption><h3>High Top Fade</h3><em>Topo alto e degradê</em><p>Volume alto e quadradão em cima, laterais em degradê. O queridinho das pistas de dança.</p></figcaption>
+    </figure>
+    <figure class="cut bg4" style="--rot:1.2deg">
+      <div class="photo">
+        <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Retrato do corte Moicano"><path d="M18 250 Q26 200 84 192 L116 192 Q174 200 182 250Z" fill="#1c1c1f"/><path d="M84 192 Q100 214 116 192 Q100 204 84 192Z" fill="#000" opacity=".25"/><path d="M84 150 L84 196 Q100 210 116 196 L116 150Z" fill="#d9a07a"/><path d="M84 168 Q100 184 116 168 L116 150 L84 150Z" fill="#a16a48" opacity=".45"/><ellipse cx="56" cy="120" rx="7" ry="12" fill="#d9a07a"/><ellipse cx="144" cy="120" rx="7" ry="12" fill="#d9a07a"/><ellipse cx="100" cy="112" rx="45" ry="55" fill="#d9a07a"/><path d="M62 132 Q70 168 100 168 Q130 168 138 132 Q130 160 100 160 Q70 160 62 132Z" fill="#a16a48" opacity=".3"/><ellipse cx="84" cy="114" rx="3.2" ry="4" fill="#1a1210"/><ellipse cx="116" cy="114" rx="3.2" ry="4" fill="#1a1210"/><path d="M76 104 Q84 99 92 103M108 103 Q116 99 124 104" stroke="#1a1210" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M100 118 Q94 134 99 136 Q106 137 103 123" stroke="#a16a48" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="76" cy="130" r="7" fill="#d9534f" opacity=".16"/><circle cx="124" cy="130" r="7" fill="#d9534f" opacity=".16"/><path d="M89 148 Q100 156 111 148" stroke="#7a2a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M55 112 Q50 70 80 58 L84 76 Q70 86 70 114Z M145 112 Q150 70 120 58 L116 76 Q130 86 130 114Z" fill="#2b1d16" opacity=".35"/><path d="M90 76 L80 30 L93 48 L96 10 L104 10 L107 48 L120 30 L110 76 Q100 70 90 76Z" fill="#9c2b8d"/><path d="M96 22 L97 60" stroke="#e07ad0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/><circle cx="55" cy="132" r="3.2" fill="#e8c36a"/></svg>
+        <svg class="grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+        
+      </div>
+      <figcaption><h3>Moicano</h3><em>O mohawk punk</em><p>Laterais raspadas e uma crista de cabelo em pé no meio. Atitude radical!</p></figcaption>
+    </figure>
+    <figure class="cut bg5" style="--rot:-1.2deg">
+      <div class="photo">
+        <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Retrato do corte Jheri Curl"><path d="M18 250 Q26 200 84 192 L116 192 Q174 200 182 250Z" fill="#e8e0cc"/><path d="M84 192 Q100 214 116 192 Q100 204 84 192Z" fill="#000" opacity=".25"/><path d="M84 150 L84 196 Q100 210 116 196 L116 150Z" fill="#94603f"/><path d="M84 168 Q100 184 116 168 L116 150 L84 150Z" fill="#5f3a22" opacity=".45"/><ellipse cx="56" cy="120" rx="7" ry="12" fill="#94603f"/><ellipse cx="144" cy="120" rx="7" ry="12" fill="#94603f"/><ellipse cx="100" cy="112" rx="45" ry="55" fill="#94603f"/><path d="M62 132 Q70 168 100 168 Q130 168 138 132 Q130 160 100 160 Q70 160 62 132Z" fill="#5f3a22" opacity=".3"/><ellipse cx="84" cy="114" rx="3.2" ry="4" fill="#1a1210"/><ellipse cx="116" cy="114" rx="3.2" ry="4" fill="#1a1210"/><path d="M76 104 Q84 99 92 103M108 103 Q116 99 124 104" stroke="#1a1210" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M100 118 Q94 134 99 136 Q106 137 103 123" stroke="#5f3a22" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="76" cy="130" r="7" fill="#d9534f" opacity=".16"/><circle cx="124" cy="130" r="7" fill="#d9534f" opacity=".16"/><path d="M89 148 Q100 156 111 148" stroke="#7a2a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M56 112 Q54 56 100 54 Q146 56 144 112 Q138 86 100 83 Q62 86 56 112Z" fill="#1b1410"/><circle cx="152.2" cy="122.0" r="13" fill="#1b1410"/><circle cx="154.0" cy="106.0" r="13" fill="#1b1410"/><circle cx="152.2" cy="90.0" r="13" fill="#1b1410"/><circle cx="146.8" cy="75.0" r="13" fill="#1b1410"/><circle cx="138.2" cy="62.2" r="13" fill="#1b1410"/><circle cx="127.0" cy="52.3" r="13" fill="#1b1410"/><circle cx="114.0" cy="46.1" r="13" fill="#1b1410"/><circle cx="100.0" cy="44.0" r="13" fill="#1b1410"/><circle cx="86.0" cy="46.1" r="13" fill="#1b1410"/><circle cx="73.0" cy="52.3" r="13" fill="#1b1410"/><circle cx="61.8" cy="62.2" r="13" fill="#1b1410"/><circle cx="53.2" cy="75.0" r="13" fill="#1b1410"/><circle cx="47.8" cy="90.0" r="13" fill="#1b1410"/><circle cx="46.0" cy="106.0" r="13" fill="#1b1410"/><circle cx="47.8" cy="122.0" r="13" fill="#1b1410"/><circle cx="148.7" cy="118.5" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="150.5" cy="102.5" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="148.7" cy="86.5" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="143.3" cy="71.5" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="134.7" cy="58.7" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="123.5" cy="48.8" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="110.5" cy="42.6" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="96.5" cy="40.5" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="82.5" cy="42.6" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="69.5" cy="48.8" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="58.3" cy="58.7" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="49.7" cy="71.5" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="44.3" cy="86.5" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="42.5" cy="102.5" r="3" fill="#8c7a6a" opacity=".6"/><circle cx="44.3" cy="118.5" r="3" fill="#8c7a6a" opacity=".6"/></svg>
+        <svg class="grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+        
+      </div>
+      <figcaption><h3>Jheri Curl</h3><em>Cachos molhados</em><p>Cachos bem definidos com brilho de molhadinho. Visual de quem manda bem na pista.</p></figcaption>
+    </figure>
+    <figure class="cut bg6" style="--rot:1.2deg">
+      <div class="photo">
+        <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Retrato do corte Slick Back"><path d="M18 250 Q26 200 84 192 L116 192 Q174 200 182 250Z" fill="#4a4f5a"/><path d="M84 192 L100 226 L116 192Z" fill="#efe8d4"/><path d="M96 202 L104 202 L108 250 L92 250Z" fill="#b8262c"/><path d="M84 192 L96 236 L60 250 L40 250Q46 210 84 192Z" fill="#3b3f49" opacity=".55"/><path d="M116 192 L104 236 L140 250 L160 250Q154 210 116 192Z" fill="#3b3f49" opacity=".55"/><path d="M84 150 L84 196 Q100 210 116 196 L116 150Z" fill="#e3b08a"/><path d="M84 168 Q100 184 116 168 L116 150 L84 150Z" fill="#a87250" opacity=".45"/><ellipse cx="56" cy="120" rx="7" ry="12" fill="#e3b08a"/><ellipse cx="144" cy="120" rx="7" ry="12" fill="#e3b08a"/><ellipse cx="100" cy="112" rx="45" ry="55" fill="#e3b08a"/><path d="M62 132 Q70 168 100 168 Q130 168 138 132 Q130 160 100 160 Q70 160 62 132Z" fill="#a87250" opacity=".3"/><ellipse cx="84" cy="114" rx="3.2" ry="4" fill="#1a1210"/><ellipse cx="116" cy="114" rx="3.2" ry="4" fill="#1a1210"/><path d="M76 104 Q84 99 92 103M108 103 Q116 99 124 104" stroke="#1a1210" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M100 118 Q94 134 99 136 Q106 137 103 123" stroke="#a87250" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="76" cy="130" r="7" fill="#d9534f" opacity=".16"/><circle cx="124" cy="130" r="7" fill="#d9534f" opacity=".16"/><path d="M89 148 Q100 156 111 148" stroke="#7a2a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M56 108 Q48 50 100 44 Q152 50 144 108 Q142 86 130 76 Q100 62 70 76 Q58 86 56 108Z" fill="#2b1d14"/><path d="M68 66 Q100 44 134 66" stroke="#8a6a50" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M64 76 Q100 54 138 76" stroke="#8a6a50" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/><path d="M70 84 Q100 66 132 84" stroke="#8a6a50" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.4"/></svg>
+        <svg class="grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+        
+      </div>
+      <figcaption><h3>Slick Back</h3><em>Penteado para trás, estilo executivo</em><p>Cabelo penteado para trás, com brilho de gel. O visual de quem fecha grandes negócios.</p></figcaption>
+    </figure>
+  </div>
+</div>
+    </section>
+  </div>
+
+  <!-- ======================= MEUS HORÁRIOS (cliente logado) ======================= -->
+  <div id="viewConta" hidden>
+    <section class="card" id="cOut" hidden>
+      <h2><span class="n" style="background:var(--m);color:#fff">★</span>Meus horários</h2>
+      <p class="hint">Entre com o seu e-mail para ver os horários que você marcou. Enviamos um código de verificação, sem senha.</p>
+      <button type="button" class="btn" id="cEntrar">Entrar com código no e-mail</button>
+    </section>
+    <section class="card" id="cIn" hidden>
+      <h2><span class="n" style="background:var(--m);color:#fff">★</span>Meus horários</h2>
+      <p class="hint" id="cHello"></p>
+      <button type="button" class="btn" id="cNovo">Agendar outro horário</button>
+      <h3 class="sub2">Próximos</h3>
+      <div id="cProx"></div>
+      <h3 class="sub2">Anteriores</h3>
+      <div id="cPass"></div>
+      <p class="hint" id="cHint"></p>
+    </section>
+  </div>
+
+  <!-- ======================= PAINEL DA BARBEARIA ======================= -->
+  <div id="viewPainel" hidden>
+    <section class="card" id="pLogin" hidden>
+      <h2><span class="n" style="background:var(--m);color:#fff">★</span>Entrar no painel</h2>
+      <form id="pForm" novalidate>
+        <label for="pEmail">E-mail</label>
+        <input type="email" id="pEmail" autocomplete="username" placeholder="loja@seudominio.com">
+        <label for="pSenha">Senha</label>
+        <input type="password" id="pSenha" autocomplete="current-password">
+        <div class="err" id="pErr" role="alert"></div>
+        <button class="btn" type="submit" id="pEntrar">Entrar</button>
+      </form>
+    </section>
+
+    <section class="card" id="pPanel" hidden>
+      <h2><span class="n" style="background:var(--m);color:#fff">★</span>Agenda do dia</h2>
+      <div class="pbar">
+        <button type="button" class="cal-nav" id="pPrev" aria-label="Dia anterior">‹</button>
+        <input type="date" id="pData" aria-label="Data da agenda">
+        <button type="button" class="cal-nav" id="pNext" aria-label="Próximo dia">›</button>
+        <button type="button" class="mini" id="pHoje">Hoje</button>
+        <button type="button" class="mini" id="pAtualizar">Atualizar</button>
+      </div>
+      <div class="chips" id="pChips"></div>
+      <div class="psum"><span id="pCount"></span><span id="pTotal"></span></div>
+      <div id="pList"></div>
+      <p class="hint" id="pHint"></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="rb"><i></i><i></i><i></i><i></i><i></i></div>
+</footer>
+
+<!-- Confirmar cancelamento (painel) -->
+<div id="dlg" class="ov" role="dialog" aria-modal="true" aria-labelledby="dT" aria-describedby="dP">
+  <div class="dbox">
+    <h3 id="dT">Quer mesmo cancelar?</h3>
+    <p id="dP">Confira o horário abaixo. Depois de cancelado, ele é liberado na hora para outro cliente e não tem volta.</p>
+    <div class="resume" id="dS"></div>
+    <div class="err" id="dErr" role="alert"></div>
+    <div class="dact"><button type="button" class="btn" id="dBack">Voltar</button><button type="button" class="btn no" id="dYes">Sim, cancelar</button></div>
+  </div>
+</div>
+
+<!-- Confirmação do agendamento -->
+<div id="cDlg" class="ov" role="dialog" aria-modal="true" aria-labelledby="cT">
+  <div class="dbox ok">
+    <div class="check">✓</div>
+    <h3 id="cT">Horário marcado, tá garantido!</h3>
+    <p>Anote os detalhes abaixo e apareça na hora. Te esperamos!</p>
+    <div class="resume" id="cS"></div>
+    <div class="note" id="cNote" role="status"></div>
+    <div class="dact" style="grid-template-columns:1fr"><button type="button" class="btn" id="cFechar">Fechar</button></div>
+  </div>
+</div>
+
+<!-- Login do cliente por código no e-mail -->
+<div id="lDlg" class="ov" role="dialog" aria-modal="true" aria-labelledby="lT">
+  <div class="dbox">
+    <h3 id="lT">Entrar</h3>
+    <p id="lP">Digite o seu e-mail e enviaremos um código de verificação. Sem senha para decorar.</p>
+    <form id="lForm1" novalidate>
+      <label for="lEmail">E-mail</label>
+      <input type="email" id="lEmail" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com">
+      <div class="dact"><button type="button" class="btn ghost" id="lCancel">Cancelar</button><button type="submit" class="btn" id="lSend">Enviar código</button></div>
+    </form>
+    <form id="lForm2" novalidate hidden>
+      <label for="lCode">Código de verificação</label>
+      <input type="text" id="lCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="000000">
+      <div class="dact"><button type="button" class="btn ghost" id="lBack">Trocar e-mail</button><button type="submit" class="btn" id="lVerify">Entrar</button></div>
+      <p class="sub2"><button type="button" class="linkbtn" id="lResend">Reenviar código</button></p>
+    </form>
+    <div class="err" id="lErr" role="alert"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Bibliotecas via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* Retratos ilustrados dos barbeiros (SVG inline). Carregado antes do script.js. */
+window.AVATARES = {
+  jose: "<svg viewBox=\"22 14 156 195\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><path d=\"M18 250 Q26 200 84 192 L116 192 Q174 200 182 250Z\" fill=\"#7a5a3a\"/><path d=\"M84 192 L100 218 L116 192Z\" fill=\"#efe8d4\"/><path d=\"M84 192 L100 218 L88 250 L56 250Q60 212 84 192Z M116 192 L100 218 L112 250 L144 250Q140 212 116 192Z\" fill=\"#5d4229\"/><circle cx=\"100\" cy=\"232\" r=\"2.5\" fill=\"#d9c49a\"/><circle cx=\"100\" cy=\"244\" r=\"2.5\" fill=\"#d9c49a\"/><path d=\"M84 150 L84 196 Q100 210 116 196 L116 150Z\" fill=\"#cf9f78\"/><path d=\"M84 168 Q100 184 116 168 L116 150 L84 150Z\" fill=\"#966646\" opacity=\".45\"/><ellipse cx=\"56\" cy=\"120\" rx=\"8\" ry=\"13\" fill=\"#cf9f78\"/><ellipse cx=\"144\" cy=\"120\" rx=\"8\" ry=\"13\" fill=\"#cf9f78\"/><ellipse cx=\"100\" cy=\"112\" rx=\"45\" ry=\"55\" fill=\"#cf9f78\"/><path d=\"M62 132 Q70 168 100 168 Q130 168 138 132 Q130 160 100 160 Q70 160 62 132Z\" fill=\"#966646\" opacity=\".3\"/><path d=\"M56 112 Q50 90 62 78 Q58 98 64 116Z M144 112 Q150 90 138 78 Q142 98 136 116Z\" fill=\"#c9c9c2\"/><path d=\"M74 84 Q100 78 126 84\" stroke=\"#966646\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\"0.35\"/><path d=\"M72 92 Q100 86 128 92\" stroke=\"#966646\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\"0.3\"/><path d=\"M72 106 Q84 100 94 106 L94 110 Q84 106 72 111Z M106 106 Q116 100 128 106 L128 111 Q116 106 106 110Z\" fill=\"#d8d8d0\"/><ellipse cx=\"84\" cy=\"117\" rx=\"3\" ry=\"3.3\" fill=\"#1a1210\"/><ellipse cx=\"116\" cy=\"117\" rx=\"3\" ry=\"3.3\" fill=\"#1a1210\"/><path d=\"M76 114 Q84 110 92 114M108 114 Q116 110 124 114\" stroke=\"#966646\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M76 126 Q84 131 92 126M108 126 Q116 131 124 126\" stroke=\"#966646\" stroke-width=\"1.8\" fill=\"none\" opacity=\".7\"/><circle cx=\"84\" cy=\"116\" r=\"12\" fill=\"none\" stroke=\"#2a2018\" stroke-width=\"2.2\"/><circle cx=\"116\" cy=\"116\" r=\"12\" fill=\"none\" stroke=\"#2a2018\" stroke-width=\"2.2\"/><path d=\"M96 114 Q100 111 104 114\" stroke=\"#2a2018\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M100 118 Q94 134 99 136 Q106 137 103 123\" stroke=\"#966646\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"130\" r=\"7\" fill=\"#d9534f\" opacity=\".16\"/><circle cx=\"124\" cy=\"130\" r=\"7\" fill=\"#d9534f\" opacity=\".16\"/><path d=\"M80 144 Q90 136 100 142 Q110 136 120 144 Q112 154 100 149 Q88 154 80 144Z\" fill=\"#d4d4cc\"/><path d=\"M90 158 Q100 153 110 158\" stroke=\"#6a2a2a\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+  marcelo: "<svg viewBox=\"22 14 156 195\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><path d=\"M18 250 Q26 200 84 192 L116 192 Q174 200 182 250Z\" fill=\"#e8e0cc\"/><path d=\"M84 192 L100 236 L116 192Z\" fill=\"#2b2b3a\"/><path d=\"M84 192 L96 230 L58 250 L40 250Q46 210 84 192Z M116 192 L104 230 L142 250 L160 250Q154 210 116 192Z\" fill=\"#cfc6ad\"/><path d=\"M82 198 Q100 238 118 198\" stroke=\"#e0b24a\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"100\" cy=\"226\" r=\"4.5\" fill=\"#e0b24a\"/><path d=\"M84 150 L84 196 Q100 210 116 196 L116 150Z\" fill=\"#d4a07a\"/><path d=\"M84 168 Q100 184 116 168 L116 150 L84 150Z\" fill=\"#9a6444\" opacity=\".45\"/><ellipse cx=\"56\" cy=\"120\" rx=\"7\" ry=\"12\" fill=\"#d4a07a\"/><ellipse cx=\"144\" cy=\"120\" rx=\"7\" ry=\"12\" fill=\"#d4a07a\"/><ellipse cx=\"100\" cy=\"112\" rx=\"45\" ry=\"55\" fill=\"#d4a07a\"/><path d=\"M62 132 Q70 168 100 168 Q130 168 138 132 Q130 160 100 160 Q70 160 62 132Z\" fill=\"#9a6444\" opacity=\".3\"/><path d=\"M56 108 Q48 48 102 42 Q154 50 144 108 Q142 86 126 72 Q100 60 76 74 Q60 86 56 108Z\" fill=\"#1c1410\"/><path d=\"M74 58 Q102 44 132 62\" stroke=\"#8a7060\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\"0.6\"/><path d=\"M70 70 Q98 56 134 74\" stroke=\"#8a7060\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\"0.45\"/><path d=\"M66 100 Q72 98 78 101M122 101 Q128 98 134 100\" stroke=\"#1c1410\" stroke-width=\"0\" fill=\"none\"/><path d=\"M75 106 Q84 101 93 105\" stroke=\"#1a1210\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M107 98 Q116 92 126 98\" stroke=\"#1a1210\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M77 115 Q84 110 91 115\" stroke=\"#1a1210\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"116\" cy=\"114\" rx=\"3.2\" ry=\"4\" fill=\"#1a1210\"/><path d=\"M100 118 Q94 134 99 136 Q106 137 103 123\" stroke=\"#9a6444\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"130\" r=\"7\" fill=\"#d9534f\" opacity=\".16\"/><circle cx=\"124\" cy=\"130\" r=\"7\" fill=\"#d9534f\" opacity=\".16\"/><path d=\"M84 145 Q100 160 116 145 Q100 150 84 145Z\" fill=\"#7a2a2a\"/><path d=\"M86 146 Q100 157 114 146Q100 150 86 146Z\" fill=\"#f7f1e0\"/><path d=\"M84 141 Q92 135 100 139 Q108 135 116 141\" stroke=\"#1c1410\" stroke-width=\"3.2\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+  bruninho: "<svg viewBox=\"22 14 156 195\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><path d=\"M18 250 Q26 200 84 192 L116 192 Q174 200 182 250Z\" fill=\"#2f6f6a\"/><path d=\"M84 192 L100 214 L116 192 L108 190 L100 200 L92 190Z\" fill=\"#4a948d\"/><rect x=\"118\" y=\"214\" width=\"46\" height=\"18\" rx=\"2\" fill=\"#f7f1e0\" stroke=\"#1c1c1f\" stroke-width=\"1.5\"/><text x=\"141\" y=\"226\" text-anchor=\"middle\" font-family=\"Montserrat,Arial,sans-serif\" font-weight=\"800\" font-size=\"7.2\" fill=\"#1c1c1f\">ESTAGIÁRIO</text><path d=\"M84 150 L84 196 Q100 210 116 196 L116 150Z\" fill=\"#e6b894\"/><path d=\"M84 168 Q100 184 116 168 L116 150 L84 150Z\" fill=\"#aa7a58\" opacity=\".45\"/><ellipse cx=\"56\" cy=\"120\" rx=\"7\" ry=\"12\" fill=\"#e6b894\"/><ellipse cx=\"144\" cy=\"120\" rx=\"7\" ry=\"12\" fill=\"#e6b894\"/><ellipse cx=\"100\" cy=\"112\" rx=\"45\" ry=\"55\" fill=\"#e6b894\"/><path d=\"M62 132 Q70 168 100 168 Q130 168 138 132 Q130 160 100 160 Q70 160 62 132Z\" fill=\"#aa7a58\" opacity=\".3\"/><path d=\"M56 108 Q44 58 72 44 L80 56 L90 38 L102 54 L114 38 L120 56 L134 44 Q158 60 144 108 Q140 84 126 76 Q100 66 74 76 Q60 86 56 108Z\" fill=\"#6b4423\"/><path d=\"M70 60 Q84 52 96 58\" stroke=\"#b98a58\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\"0.6\"/><ellipse cx=\"84\" cy=\"113\" rx=\"6.5\" ry=\"7.5\" fill=\"#fffaf0\" stroke=\"#1a1210\" stroke-width=\"1.2\"/><ellipse cx=\"116\" cy=\"113\" rx=\"6.5\" ry=\"7.5\" fill=\"#fffaf0\" stroke=\"#1a1210\" stroke-width=\"1.2\"/><circle cx=\"86\" cy=\"114\" r=\"3\" fill=\"#1a1210\"/><circle cx=\"118\" cy=\"114\" r=\"3\" fill=\"#1a1210\"/><path d=\"M74 98 Q83 98 92 91M126 98 Q117 98 108 91\" stroke=\"#1a1210\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 118 Q94 134 99 136 Q106 137 103 123\" stroke=\"#aa7a58\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"130\" r=\"7\" fill=\"#d9534f\" opacity=\".16\"/><circle cx=\"124\" cy=\"130\" r=\"7\" fill=\"#d9534f\" opacity=\".16\"/><circle cx=\"88\" cy=\"142\" r=\"1.2\" fill=\"#6b4423\"/><circle cx=\"93\" cy=\"140\" r=\"1.2\" fill=\"#6b4423\"/><circle cx=\"100\" cy=\"141\" r=\"1.2\" fill=\"#6b4423\"/><circle cx=\"107\" cy=\"140\" r=\"1.2\" fill=\"#6b4423\"/><circle cx=\"112\" cy=\"142\" r=\"1.2\" fill=\"#6b4423\"/><path d=\"M88 152 Q94 147 100 152 Q106 157 112 151\" stroke=\"#7a2a2a\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M141 78 Q146 88 141 92 Q136 88 141 78Z\" fill=\"#8fd3ee\" opacity=\".9\"/></svg>"
+};
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>

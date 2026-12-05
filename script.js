@@ -12,7 +12,7 @@ const EMAILJS_SERVICE_ID  = 'SEU_SERVICE_ID';                    // EmailJS > Em
 const EMAILJS_TEMPLATE_ID = 'SEU_TEMPLATE_ID';                   // EmailJS > Email Templates > Template ID
 
 /* Opcional */
-const LINK_INICIO     = '';   // endereço da página de apresentação; deixe '' para esconder o link "Voltar ao início"
+const LINK_INICIO     = 'index.html';   // endereço da página de apresentação; deixe '' para esconder o link "Voltar ao início"
 const DIAS_A_FRENTE   = 30;   // quantos dias à frente o cliente pode agendar (o banco aceita até 60)
 const ATUALIZA_CADA_S = 10;   // de quantos em quantos segundos a agenda é reconsultada na tela
 /* ===================================================================== */
@@ -471,14 +471,14 @@ const ATUALIZA_CADA_S = 10;   // de quantos em quantos segundos a agenda é reco
   function abrirConfirmacao(reg) {
     cEmail = reg.cliente_email;
     const logado = !!(user && user.email && user.email.toLowerCase() === reg.cliente_email);
-    $('cLogin').textContent = logado ? 'Meus horários' : 'Fazer login';
+
     const s = svcPorNome(reg.servico), hi = reg.horario_inicio.slice(0, 5);
     rows($('cS'), [['Cliente', reg.cliente_nome], ['E-mail', reg.cliente_email], ['Serviço', reg.servico], ['Barbeiro', pro(reg.profissional).nome],
       ['Data', fmtLong(reg.data_agendamento)], ['Horário', hi + ' às ' + hhmm(toMin(hi) + reg.duracao_minutos)],
       ['Duração', reg.duracao_minutos + ' minutos'], ['Valor', brl(s.preco), 'tot'], ['Código', reg.id.slice(0, 8).toUpperCase()]]);
     const n = $('cNote'); n.className = 'note'; n.textContent = 'Enviando a confirmação para ' + reg.cliente_email + '…';
     $('cDlg').classList.add('open'); $('cFechar').focus();
-    const extra = logado ? ' Para ver ou cancelar seus horários, abra “Meus horários”.' : ' Para ver seus agendamentos, faça login com este e-mail.';
+    const extra = '';
     if (!emailOk) { n.className = 'note ok2'; n.textContent = 'Seu horário está garantido! Anote o código acima.' + extra; return; }
     enviarEmail(reg).then(ok => {
       if (ok) { n.className = 'note ok2'; n.textContent = 'Pronto! Enviamos a confirmação para ' + reg.cliente_email + '. Se não encontrar, olhe a caixa de spam.' + extra; }
@@ -487,11 +487,7 @@ const ATUALIZA_CADA_S = 10;   // de quantos em quantos segundos a agenda é reco
   }
   function fecharConfirmacao() { $('cDlg').classList.remove('open'); resetBooking(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   $('cFechar').onclick = fecharConfirmacao;
-  $('cLogin').onclick = () => {
-    const email = cEmail, logado = !!user;
-    $('cDlg').classList.remove('open'); resetBooking();
-    if (logado) { location.hash = 'conta'; window.scrollTo({ top: 0 }); } else abrirLogin(email);
-  };
+
 
   /* ---- agenda "ao vivo": reconsulta periodicamente e ao voltar para a aba ---- */
   setInterval(() => { if (!document.hidden && !$('viewBook').hidden && state.date && state.pro) carregarOcupados(true); }, ATUALIZA_CADA_S * 1000);
