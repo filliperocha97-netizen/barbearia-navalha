@@ -150,3 +150,27 @@ p.sub2{margin:12px 0 0;text-transform:none;letter-spacing:0;text-align:center;co
 .ag.past{opacity:.6}
 .ag.past .t{color:var(--mut)}
 .ag.mine button{border-color:var(--bad)}
+
+/* ---- seção Cortes ---- */
+#cortes{--cream:#ebdfba}
+.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 20px}
+.cut{background:#f1e8d0;color:var(--ink);padding:10px 10px 16px;border-radius:3px;box-shadow:0 10px 0 -2px rgba(0,0,0,.35);transform:rotate(var(--rot));transition:transform .2s}
+.cut:hover{transform:rotate(0) translateY(-4px)}
+.photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bgc);filter:sepia(.3) saturate(.9) contrast(.96)}
+.photo svg:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}
+.photo::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.1) 0 14px,transparent 14px 42px)}
+.photo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(40,20,0,.5));pointer-events:none}
+.photo .grain{position:absolute;inset:0;width:100%;height:100%;opacity:.3;mix-blend-mode:multiply;z-index:2}
+.bg1{--bgc:radial-gradient(circle at 30% 18%,#6aa0b5,#2f5f78 72%)}
+.bg2{--bgc:radial-gradient(circle at 30% 18%,#e0b04a,#a8701f 72%)}
+.bg3{--bgc:radial-gradient(circle at 30% 18%,#5f9f89,#24574a 72%)}
+.bg4{--bgc:radial-gradient(circle at 30% 18%,#b95a5a,#5a1f2a 72%)}
+.bg5{--bgc:radial-gradient(circle at 30% 18%,#8a6ab8,#3e2a66 72%)}
+.bg6{--bgc:radial-gradient(circle at 30% 18%,#a09a88,#4a463c 72%)}
+.cut figcaption{padding:14px 6px 0}
+.cut h3{font-weight:900;font-size:24px;text-transform:uppercase;line-height:1;letter-spacing:-.01em}
+.cut em{display:block;font-style:normal;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a3a10;margin:5px 0 8px}
+.cut p{font-size:14px;color:#3a3224}
+.sub{max-width:560px;color:#d8ccaa;margin:-18px 0 30px;font-size:15px}
+@media (max-width:900px){.cuts{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cuts{grid-template-columns:1fr}}

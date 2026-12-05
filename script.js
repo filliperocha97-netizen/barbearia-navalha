@@ -80,7 +80,7 @@ const ATUALIZA_CADA_S = 10;   // de quantos em quantos segundos a agenda é reco
   const sb = sbOk ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } }) : null;
   const emailOk = !/SUA_|SEU_/.test(EMAILJS_PUBLIC_KEY + EMAILJS_SERVICE_ID + EMAILJS_TEMPLATE_ID) && window.emailjs;
   if (emailOk) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-  if (!configurado) $('cfgWarn').hidden = false;
+  if (!sbOk) $('cfgWarn').hidden = false;   // o aviso só cobra o Supabase; sem EmailJS o agendamento funciona, só não sai o e-mail
   if (LINK_INICIO) { const a = $('backLink'); a.href = LINK_INICIO; a.hidden = false; }
 
   /* =====================================================================
@@ -109,12 +109,13 @@ const ATUALIZA_CADA_S = 10;   // de quantos em quantos segundos a agenda é reco
     const btn = (txt, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; if (cls) b.className = cls; b.textContent = txt; b.onclick = fn; return b; };
     const mail = e => { const sp = document.createElement('span'); sp.textContent = e; sp.title = e; return sp; };
     if (rotaAtual() === 'painel') {
+      a.append(btn('Agendamento', 'ghost', () => { location.hash = 'agendar'; }));
       if (!pEmailLogado) return;
       a.append(mail(pEmailLogado), btn('Sair', 'ghost', async () => { await sb.auth.signOut(); mostrarLogin(); toast('Você saiu do painel.'); }));
       return;
     }
     if (!sb) return;
-    if (!user) { a.append(btn('Entrar', '', () => abrirLogin())); return; }
+    if (!user) return;   // sem botão "Entrar" na barra: o login aparece só depois de agendar ou em #conta
     a.append(mail(user.email));
     if (rotaAtual() !== 'conta') a.append(btn('Meus horários', '', () => { location.hash = 'conta'; }));
     a.append(btn('Sair', 'ghost', async () => { await sb.auth.signOut(); toast('Você saiu da sua conta.'); if (rotaAtual() === 'conta') location.hash = 'agendar'; }));
@@ -478,6 +479,7 @@ const ATUALIZA_CADA_S = 10;   // de quantos em quantos segundos a agenda é reco
     const n = $('cNote'); n.className = 'note'; n.textContent = 'Enviando a confirmação para ' + reg.cliente_email + '…';
     $('cDlg').classList.add('open'); $('cFechar').focus();
     const extra = logado ? ' Para ver ou cancelar seus horários, abra “Meus horários”.' : ' Para ver seus agendamentos, faça login com este e-mail.';
+    if (!emailOk) { n.className = 'note ok2'; n.textContent = 'Seu horário está garantido! Anote o código acima.' + extra; return; }
     enviarEmail(reg).then(ok => {
       if (ok) { n.className = 'note ok2'; n.textContent = 'Pronto! Enviamos a confirmação para ' + reg.cliente_email + '. Se não encontrar, olhe a caixa de spam.' + extra; }
       else { n.className = 'note warn'; n.textContent = 'Seu horário está garantido, mas não conseguimos enviar o e-mail de confirmação. Anote o código acima.' + extra; }
@@ -625,7 +627,6 @@ const ATUALIZA_CADA_S = 10;   // de quantos em quantos segundos a agenda é reco
     $('hTitle').innerHTML = painel ? 'Painel da <span>barbearia</span>' : conta ? 'Meus <span>horários</span>' : 'Marque seu <span>horário</span>';
     $('hSub').textContent = painel ? 'Agenda real do dia · cancele para liberar o horário na hora'
       : conta ? 'Seus agendamentos na Barbearia Navalha' : 'Seg a Sáb · 09:00 às 18:00 · Escolha o serviço e o seu barbeiro';
-    const l = $('linkPainel'); l.textContent = painel ? '← Voltar ao agendamento' : 'Área da barbearia';
     renderTopo();
     if (painel) iniciarPainel();
     else {
@@ -633,7 +634,6 @@ const ATUALIZA_CADA_S = 10;   // de quantos em quantos segundos a agenda é reco
       if (conta) carregarConta(); else if (state.date && state.pro) carregarOcupados(true);
     }
   }
-  $('linkPainel').onclick = () => { location.hash = location.hash === '#painel' ? 'agendar' : 'painel'; };
   window.addEventListener('hashchange', rota);
 
   renderAll();
